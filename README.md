@@ -14,13 +14,13 @@ architecture).
 
 ```mermaid
 flowchart LR
-    Cron["systemd timer\n(Monday 12:00)"] --> Worker["Python worker\n(daily_job.py)"]
+    Cron["systemd timer<br/>(Monday 12:00)"] --> Worker["Python worker<br/>(daily_job.py)"]
     Worker --> API["RentCast API"]
     API --> Worker
     Worker --> DB[("PostgreSQL")]
     DB --> Worker
-    Worker --> PDF["PDF report\n(reportlab)"]
-    PDF --> Mail["Email\n(SMTP)"]
+    Worker --> PDF["PDF report<br/>(reportlab)"]
+    PDF --> Mail["Email<br/>(SMTP)"]
 ```
 
 <!-- TODO: add sample report screenshot -->
