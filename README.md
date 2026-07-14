@@ -4,6 +4,27 @@ Weekly system that queries the RentCast API for active sale listings in zip code
 affected by hail in the last 365 days, generates a PDF report, and emails it to
 internal recipients every Monday at 12:00.
 
+## Status
+
+Active / in production use. Runs weekly via systemd timer; still being extended
+(recent work added a rolling 365-day window and a module split for the script
+architecture).
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Cron["systemd timer\n(Monday 12:00)"] --> Worker["Python worker\n(daily_job.py)"]
+    Worker --> API["RentCast API"]
+    API --> Worker
+    Worker --> DB[("PostgreSQL")]
+    DB --> Worker
+    Worker --> PDF["PDF report\n(reportlab)"]
+    PDF --> Mail["Email\n(SMTP)"]
+```
+
+<!-- TODO: add sample report screenshot -->
+
 ---
 
 ## Required `.env` Keys
